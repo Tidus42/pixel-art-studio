@@ -315,6 +315,12 @@ class MainWindow(QMainWindow):
         self.resolution_combo.currentIndexChanged.connect(
             self.custom_resolution_visibility
         )
+        self.resolution_combo.currentIndexChanged.connect(
+            self.convert_if_ready
+        )
+        self.custom_spin.valueChanged.connect(
+            self.convert_if_ready
+        )
         resolution_form.addRow(
             "Résolution maximale", self.resolution_combo
         )
@@ -411,6 +417,10 @@ class MainWindow(QMainWindow):
             return self.custom_spin.value()
 
         return [50, 100, 150, 200][index]
+
+    def convert_if_ready(self, *_):
+        if self.source is not None:
+            self.convert_image()
 
     def open_image(self):
         path, _ = QFileDialog.getOpenFileName(

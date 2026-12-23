@@ -44,11 +44,23 @@ class Preview(QLabel):
         self._fit()
 
     def _fit(self):
-        if self.original_pixmap:
-            self.setPixmap(self.original_pixmap.scaled(
-                self.size() - self.contentsMargins().size(),
-                Qt.KeepAspectRatio, Qt.SmoothTransformation
-            ))
+    if self.original_pixmap:
+        margins = self.contentsMargins()
+
+        available_width = max(
+            1, self.width() - margins.left() - margins.right()
+        )
+
+        available_height = max(
+            1, self.height() - margins.top() - margins.bottom()
+        )
+
+        self.setPixmap(self.original_pixmap.scaled(
+            available_width,
+            available_height,
+            Qt.KeepAspectRatio,
+            Qt.SmoothTransformation
+        ))
 
 class MainWindow(QMainWindow):
     def __init__(self):
